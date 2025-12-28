@@ -1,4 +1,4 @@
-// Particles + mạng nhện hút theo chuột
+// Particles
 particlesJS('particles-js', {
     particles: {
         number: { value: 120 },
@@ -17,7 +17,7 @@ particlesJS('particles-js', {
     retina_detect: true
 });
 
-// Typing tên
+// Typing 
 new Typed('.typing-name', {
     strings: ['Xin Chào', 'Tôi Là Tuấn Duy'],
     typeSpeed: 70,
@@ -28,12 +28,12 @@ new Typed('.typing-name', {
 // AOS
 AOS.init({ duration: 1200, once: false });
 
-// Timeline line fill đúng chấm + CHỈ TĂNG KHÔNG GIẢM khi scroll lên
+// Timeline line fill 
 const progressLine = document.getElementById('progressLine');
 const timelineItems = document.querySelectorAll('.timeline-item');
 
 if (progressLine && timelineItems.length > 0) {
-    let maxReachedPercent = 0; // Biến lưu % cao nhất đã đạt
+    let maxReachedPercent = 0; 
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -51,7 +51,7 @@ if (progressLine && timelineItems.length > 0) {
 
     timelineItems.forEach(item => observer.observe(item));
 
-    // Fallback scroll để đảm bảo mượt (và vẫn chỉ tăng)
+    // Fallback scroll 
     window.addEventListener('scroll', () => {
         let currentMax = 0;
         timelineItems.forEach(item => {

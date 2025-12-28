@@ -1,382 +1,884 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: 'Segoe UI', sans-serif;
-    color: white;
-    background: linear-gradient(135deg, #0d0a1f, #1a124a, #2a1b6e);
-    overflow-x: hidden;
-    scroll-behavior: smooth;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-#particles-js { position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -1; }
+body {
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #0d0a1f, #1a124a, #2a1b6e);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+#particles-js {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
 
 /* Hero */
-.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; }
-.profile-img { width: 220px; height: 220px; border-radius: 50%; border: 6px solid #ff0066; box-shadow: 0 0 60px rgba(255,0,102,0.6); margin-bottom: 40px; }
-.typing-name { font-size: 5rem; margin-bottom: 20px; height: 80px; }
-.subtitle { font-size: 1.6rem; opacity: 0.9; margin: 30px 0; }
-.cta-btn { padding: 18px 50px; background: linear-gradient(45deg, #ff0066, #00ffff); border-radius: 50px; color: white; text-decoration: none; font-size: 1.3rem; transition: 0.4s; }
-.cta-btn:hover { transform: scale(1.1); box-shadow: 0 0 50px rgba(255,0,102,0.8); }
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  flex-direction: column; 
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center; 
+  text-align: center;
+}
+.profile-img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 6px solid #ff0066;
+  box-shadow: 0 0 60px rgba(255, 0, 102, 0.6);
+  margin-bottom: 40px;
+  object-fit: cover; 
+  object-position: center; 
+  display: block; 
+}
+.typing-name {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  height: 80px;
+}
+.subtitle {
+  font-size: 1.6rem;
+  opacity: 0.9;
+  margin: 30px 0;
+}
+.cta-btn {
+  padding: 18px 50px;
+  background: linear-gradient(45deg, #ff0066, #00ffff);
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  font-size: 1.3rem;
+  transition: 0.4s;
+}
+.cta-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 50px rgba(255, 0, 102, 0.8);
+}
 
 /* Container */
-.container { max-width: 1400px; margin: 0 auto; padding: 120px 20px; text-align: center; }
-h2 { font-size: 3.8rem; background: linear-gradient(90deg, #00ffff, #ff0066); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 60px; }
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 120px 20px;
+  text-align: center;
+}
+h2 {
+  font-size: 3.8rem;
+  background: linear-gradient(90deg, #00ffff, #ff0066);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 60px;
+}
 
 /* About */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;  }
-.about-image img { width: 100%; border: 4px solid; border-image: linear-gradient(45deg, #ff0066, #00ffff) 1; animation: gradient-border 5s linear infinite; }
-.about-text { text-align: left; font-size: 1.2rem; line-height: 1.8; }
-.about-text p { margin-bottom: 20px; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.about-image img {
+  width: 100%;
+  border: 4px solid;
+  border-image: linear-gradient(45deg, #ff0066, #00ffff) 1;
+  animation: gradient-border 5s linear infinite;
+}
+.about-text {
+  text-align: left;
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+.about-text p {
+  margin-bottom: 20px;
+}
 
 /* Social Grid */
-.social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; }
-.brand-card { position: relative; height: 420px; border-radius: 28px; overflow: hidden; background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); transition: transform 0.6s; }
-.brand-card:hover { transform: translateY(-25px); }
-.brand-card::before { content: ''; position: absolute; inset: 0; padding: 4px; border-radius: 28px; background: linear-gradient(45deg, #ff0066, #00ffff); background-size: 300%; animation: gradient-border 6s ease infinite; -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; }
-.brand-card:hover::before { animation-duration: 2s; }
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 50px;
+}
+.brand-card {
+  position: relative;
+  height: 420px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  transition: transform 0.6s;
+}
+.brand-card:hover {
+  transform: translateY(-25px);
+}
+.brand-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 4px;
+  border-radius: 28px;
+  background: linear-gradient(45deg, #ff0066, #00ffff);
+  background-size: 300%;
+  animation: gradient-border 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+.brand-card:hover::before {
+  animation-duration: 2s;
+}
 
-.card-content { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 40px; text-align: center; }
-.brand-card i { font-size: 5.5rem; margin-bottom: 30px; background: linear-gradient(90deg, #ff0066, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.brand-card h3 { font-size: 2.2rem; margin-bottom: 15px; }
-.brand-card a { margin-top: 30px; padding: 14px 40px; background: rgba(255,255,255,0.15); border-radius: 50px; color: white; text-decoration: none; font-weight: bold; }
+.card-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  text-align: center;
+}
+.brand-card i {
+  font-size: 5.5rem;
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, #ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.brand-card h3 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+}
+.brand-card a {
+  margin-top: 30px;
+  padding: 14px 40px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
 
 /* Brand colors */
-.fb::before { background: linear-gradient(45deg, #1877f2, #42a5f5); background-size: 300%; }
-.ig::before { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); background-size: 400%; }
-.tt::before { background: linear-gradient(45deg, #000000, #ff0050, #00f2ea); background-size: 300%; }
-.yt::before { background: linear-gradient(45deg, #ff0000, #ff4444); background-size: 300%; }
+.fb::before {
+  background: linear-gradient(45deg, #1877f2, #42a5f5);
+  background-size: 300%;
+}
+.ig::before {
+  background: linear-gradient(
+    45deg,
+    #f09433,
+    #e6683c,
+    #dc2743,
+    #cc2366,
+    #bc1888
+  );
+  background-size: 400%;
+}
+.tt::before {
+  background: linear-gradient(45deg, #000000, #ff0050, #00f2ea);
+  background-size: 300%;
+}
+.yt::before {
+  background: linear-gradient(45deg, #ff0000, #ff4444);
+  background-size: 300%;
+}
 
 @keyframes gradient-border {
-    0% { background-position: 0% 50%; }
-    100% { background-position: 100% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
 }
 
-/* Timeline xen kẽ với progress line fill đúng chấm */
+/* Timeline */
 .timeline {
-    position: relative;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 50px 0;
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 50px 0;
 }
 #progressLine {
-    position: absolute;
-    width: 6px;
-    background: linear-gradient(to bottom, #ff0066, #00ffff);
-    top: 0;
-    left: 50%;
-    margin-left: -3px;
-    z-index: 0;
-    height: 0;
-    transition: height 0.8s ease;
-    box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
+  position: absolute;
+  width: 6px;
+  background: linear-gradient(to bottom, #ff0066, #00ffff);
+  top: 0;
+  left: 50%;
+  margin-left: -3px;
+  z-index: 0;
+  height: 0;
+  transition: height 0.8s ease;
+  box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
 }
 
 .timeline-item {
-    position: relative;
-    width: 50%;
-    padding: 20px 40px;
-    margin-bottom: 80px;
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  margin-bottom: 80px;
 }
 .timeline-item::after {
-    content: '';
-    position: absolute;
-    width: 30px;
-    height: 30px;
-    background: #0d0a1f;
-    border: 5px solid #ff0066;
-    border-radius: 50%;
-    top: 35px;
-    z-index: 1;
-    box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #0d0a1f;
+  border: 5px solid #ff0066;
+  border-radius: 50%;
+  top: 35px;
+  z-index: 1;
+  box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
 }
-.timeline-item.left { left: 0; text-align: right; }
-.timeline-item.left::after { right: -18px; }
-.timeline-item.right { left: 50%; text-align: left; }
-.timeline-item.right::after { left: -18px; }
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+.timeline-item.left::after {
+  right: -18px;
+}
+.timeline-item.right {
+  left: 50%;
+  text-align: left;
+}
+.timeline-item.right::after {
+  left: -18px;
+}
 
 .timeline-content {
-    padding: 30px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    transition: all 0.5s;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  transition: all 0.5s;
 }
 .timeline-item:hover .timeline-content {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
 }
 .year {
-    font-size: 1.8rem;
-    background: linear-gradient(#ff0066, #00ffff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    display: block;
-    margin-bottom: 10px;
+  font-size: 1.8rem;
+  background: linear-gradient(#ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  margin-bottom: 10px;
 }
 
 /* Footer */
-footer { text-align: center; padding: 50px; opacity: 0.7; }
-/* Nút Theo dõi - Neon Gradient Hover Siêu Đẹp */
+footer {
+  text-align: center;
+  padding: 50px;
+  opacity: 0.7;
+}
+/* Nút Theo dõi */
 .follow-btn {
-    display: inline-block;
-    margin-top: 30px;
-    padding: 16px 45px;
-    background: linear-gradient(45deg, #ff0066, #00ffff);
-    color: white;
-    font-weight: bold;
-    font-size: 1.2rem;
-    text-decoration: none;
-    border-radius: 50px;
-    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    /* box-shadow: 0 10px 30px rgba(255, 0, 102, 0.4); */
-    position: relative;
-    overflow: hidden;
-    border: none;
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 45px;
+  background: linear-gradient(45deg, #ff0066, #00ffff);
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-radius: 50px;
+  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* box-shadow: 0 10px 30px rgba(255, 0, 102, 0.4); */
+  position: relative;
+  overflow: hidden;
+  border: none;
 }
 
 .follow-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 200%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-    transition: left 0.8s;
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.8s;
 }
 
 .follow-btn:hover {
-    transform: translateY(-10px) scale(1.12);
-    /* box-shadow: 0 20px 50px rgba(255, 0, 102, 0.8), 0 0 60px rgba(0, 255, 255, 0.7); */
+  transform: translateY(-10px) scale(1.12);
+  /* box-shadow: 0 20px 50px rgba(255, 0, 102, 0.8), 0 0 60px rgba(0, 255, 255, 0.7); */
 }
 
 .follow-btn:hover::before {
-    left: 150%; /* Shine chạy ngang mượt */
+  left: 150%; 
 }
-/* Quá Trình Làm Việc Gallery - 2 hàng x 4 cột */
+/* Quá Trình Làm Việc Gallery */
 .work-process-section p {
-    margin-bottom: 40px;
-    opacity: 0.9;
-    font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  font-size: 1.2rem;
 }
 .work-gallery {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
 }
 .gallery-item {
-    position: relative;
-    overflow: hidden;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-    transition: all 0.6s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.6s ease;
 }
 .gallery-item img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    transition: transform 0.6s ease;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
 }
 .gallery-item:hover {
-    transform: translateY(-15px);
-    box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
 }
 .gallery-item:hover img {
-    transform: scale(1.15);
+  transform: scale(1.15);
 }
 .overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: linear-gradient(to top, rgba(255,0,102,0.8), transparent);
-    color: white;
-    padding: 20px;
-    text-align: center;
-    font-size: 1.2rem;
-    font-weight: bold;
-    transform: translateY(100%);
-    transition: transform 0.6s ease;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(255, 0, 102, 0.8), transparent);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  transform: translateY(100%);
+  transition: transform 0.6s ease;
 }
 .gallery-item:hover .overlay {
-    transform: translateY(0);
-}
-
-/* Responsive cho mobile: 2 cột */
-@media (max-width: 1024px) {
-    .work-gallery { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 768px) {
-    .work-gallery { grid-template-columns: 1fr; }
-}
-/* Skills Grid - Dùng social-grid cũ để giữ style */
-.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 50px; }
-.skill-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border-radius: 28px; padding: 40px; text-align: center; transition: transform 0.6s; }
-.skill-card:hover { transform: translateY(-25px); }
-.skill-card i { font-size: 4rem; margin-bottom: 20px; background: linear-gradient(90deg, #ff0066, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-
-/* Projects Grid - 2 hàng x 2 cột nếu 4 project */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; }
-.project-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border-radius: 28px; overflow: hidden; transition: transform 0.6s; }
-.project-card:hover { transform: translateY(-25px); }
-.project-card img { width: 100%; height: 200px; object-fit: cover; }
-.project-card h3 { padding: 20px 20px 10px; }
-.project-card p { padding: 0 20px 30px; opacity: 0.9; }
-
-/* Contact */
-.contact-section p { margin-bottom: 20px; font-size: 1.2rem; }
-/* Stats Counter */
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-top: 60px; }
-.stat-item { text-align: center; }
-.stat-item h3 { font-size: 4rem; background: linear-gradient(90deg, #ff0066, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.stat-item span { font-size: 2rem; }
-
-/* Projects */
-.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 50px; }
-.project-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(12px); border-radius: 28px; overflow: hidden; transition: 0.6s; }
-.project-card:hover { transform: translateY(-20px); }
-.project-card img { width: 100%; height: 250px; object-fit: cover; }
-
-/* Gallery 8 ảnh - 2x4 */
-.work-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
-.gallery-item { position: relative; overflow: hidden; border-radius: 20px; }
-.gallery-item img { width: 100%; height: 300px; object-fit: cover; transition: 0.6s; }
-.gallery-item:hover img { transform: scale(1.15); }
-.overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 30px 20px; color: white; text-align: center; transform: translateY(100%); transition: 0.6s; }
-.gallery-item:hover .overlay { transform: translateY(0); }
-
-/* Tools */
-.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-top: 60px; text-align: center; }
-.tool-item i { background: linear-gradient(#ff0066, #00ffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
-
-/* Contact */
-.contact-section p { font-size: 1.3rem; margin-bottom: 20px; }
-/* Công Cụ - Border neon + hover */
-.tools-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 40px;
-    margin-top: 60px;
-}
-.tool-item {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    padding: 40px 20px;
-    text-align: center;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-    position: relative;
-    transition: all 0.6s;
-}
-.tool-item::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 20px;
-    padding: 2px;
-    background: linear-gradient(45deg, #ff0066, #00ffff);
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    transition: opacity 0.6s;
-}
-.tool-item:hover::before {
-    opacity: 1;
-}
-.tool-item:hover {
-    transform: translateY(-15px);
-}
-.tool-item i {
-    background: linear-gradient(#ff0066, #00ffff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 20px;
-}
-
-/* Social - Màu mới cho Zalo & Email */
-.zalo::before { background: linear-gradient(45deg, #92beff, #39ffee); background-size: 300%; }
-.email::before { background: linear-gradient(45deg, #ff6b6b, #feca57); background-size: 300%; }
-
-/* Liên Hệ - Kiểu mới minimal dark neon, đẹp 2025 */
-.contact-minimal-card {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 60px;
-    margin: 60px 0 80px;
-}
-
-.contact-minimal-item {
-    text-align: center;
-    min-width: 200px;
-    transition: all 0.6s ease;
-}
-
-.contact-minimal-item:hover {
-    transform: translateY(-15px);
-}
-
-.minimal-icon {
-    width: 120px;
-    height: 120px;
-    background: linear-gradient(45deg, #ff0066, #00ffff);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 25px;
-    box-shadow: 0 15px 40px rgba(255, 0, 102, 0.5);
-    transition: all 0.6s;
-}
-
-.contact-minimal-item:hover .minimal-icon {
-    box-shadow: 0 25px 60px rgba(255, 0, 102, 0.8), 0 0 50px rgba(0, 255, 255, 0.6);
-    transform: scale(1.1);
-}
-
-.minimal-icon i {
-    font-size: 3.5rem;
-    color: white;
-}
-
-.minimal-label {
-    font-size: 1.1rem;
-    margin-bottom: 10px;
-    opacity: 0.8;
-}
-
-.minimal-value {
-    font-size: 1.6rem;
-    font-weight: bold;
-    margin: 0;
-    line-height: 1.5;
-}
-
-/* Nút hành động giữ nguyên đẹp */
-.contact-actions {
-    display: flex;
-    gap: 40px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.cta-btn.large {
-    padding: 20px 50px;
-    font-size: 1.4rem;
-}
-
-.cta-btn.secondary {
-    padding: 18px 40px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-}
-
-.cta-btn.secondary:hover {
-    background: linear-gradient(45deg, #0068ff, #00c3ff);
-    box-shadow: 0 15px 40px rgba(0, 104, 255, 0.5);
+  transform: translateY(0);
 }
 
 /* Responsive */
+@media (max-width: 1024px) {
+  .work-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 @media (max-width: 768px) {
+  .work-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 50px;
+}
+.skill-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 40px;
+  text-align: center;
+  transition: transform 0.6s;
+}
+.skill-card:hover {
+  transform: translateY(-25px);
+}
+.skill-card i {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Projects Grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 50px;
+}
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  overflow: hidden;
+  transition: transform 0.6s;
+}
+.project-card:hover {
+  transform: translateY(-25px);
+}
+.project-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.project-card h3 {
+  padding: 20px 20px 10px;
+}
+.project-card p {
+  padding: 0 20px 30px;
+  opacity: 0.9;
+}
+
+/* Contact */
+.contact-section p {
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+}
+/* Stats Counter */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-item h3 {
+  font-size: 4rem;
+  background: linear-gradient(90deg, #ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-item span {
+  font-size: 2rem;
+}
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 50px;
+}
+.project-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  overflow: hidden;
+  transition: 0.6s;
+}
+.project-card:hover {
+  transform: translateY(-20px);
+}
+.project-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Gallery*/
+.work-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+.gallery-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  transition: 0.6s;
+}
+.gallery-item:hover img {
+  transform: scale(1.15);
+}
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 30px 20px;
+  color: white;
+  text-align: center;
+  transform: translateY(100%);
+  transition: 0.6s;
+}
+.gallery-item:hover .overlay {
+  transform: translateY(0);
+}
+
+/* Tools */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+  text-align: center;
+}
+.tool-item i {
+  background: linear-gradient(#ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+/* Contact */
+.contact-section p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+}
+/* Công Cụ */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+}
+.tool-item {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 40px 20px;
+  text-align: center;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  transition: all 0.6s;
+}
+.tool-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2px;
+  background: linear-gradient(45deg, #ff0066, #00ffff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.tool-item:hover::before {
+  opacity: 1;
+}
+.tool-item:hover {
+  transform: translateY(-15px);
+}
+.tool-item i {
+  background: linear-gradient(#ff0066, #00ffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 20px;
+}
+
+/* Social */
+.zalo::before {
+  background: linear-gradient(45deg, #92beff, #39ffee);
+  background-size: 300%;
+}
+.email::before {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  background-size: 300%;
+}
+
+/* Liên Hệ */
+.contact-minimal-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  margin: 60px 0 80px;
+}
+
+.contact-minimal-item {
+  text-align: center;
+  min-width: 200px;
+  transition: all 0.6s ease;
+}
+
+.contact-minimal-item:hover {
+  transform: translateY(-15px);
+}
+
+.minimal-icon {
+  width: 120px;
+  height: 120px;
+  background: linear-gradient(45deg, #ff0066, #00ffff);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  box-shadow: 0 15px 40px rgba(255, 0, 102, 0.5);
+  transition: all 0.6s;
+}
+
+.contact-minimal-item:hover .minimal-icon {
+  box-shadow: 0 25px 60px rgba(255, 0, 102, 0.8),
+    0 0 50px rgba(0, 255, 255, 0.6);
+  transform: scale(1.1);
+}
+
+.minimal-icon i {
+  font-size: 3.5rem;
+  color: white;
+}
+
+.minimal-label {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+.minimal-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Nút hành động */
+.contact-actions {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn.large {
+  padding: 20px 50px;
+  font-size: 1.4rem;
+}
+
+.cta-btn.secondary {
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cta-btn.secondary:hover {
+  background: linear-gradient(45deg, #0068ff, #00c3ff);
+  box-shadow: 0 15px 40px rgba(0, 104, 255, 0.5);
+}
+
+/* Responsive */
+/* @media (max-width: 768px) {
+  .contact-minimal-card {
+    gap: 40px;
+  }
+  .minimal-icon {
+    width: 100px;
+    height: 100px;
+  }
+  .minimal-icon i {
+    font-size: 3rem;
+  }
+} */
+
+/* Responsive */
+/* @media (max-width: 768px) {
+  .contact-info-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .info-icon {
+    margin-right: 0;
+    margin-bottom: 15px;
+  }
+} */
+/* Kinh Nghiệm Làm Việc */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 2fr));
+  gap: 40px;
+  margin-top: 60px;
+}
+.experience-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.6s;
+}
+.experience-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
+}
+.experience-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.experience-card h3 {
+  padding: 20px 20px 10px;
+  font-size: 1.6rem;
+}
+.experience-card p {
+  padding: 0 20px 30px;
+  opacity: 0.9;
+}
+/* ==================== RESPONSIVE TOÀN TRANG ==================== */
+
+/* Tablet  */
+@media (max-width: 1024px) {
+    .container {
+        padding: 100px 30px;
+    }
+
+    h2 {
+        font-size: 3.2rem;
+    }
+
+    /* Hero */
+    .profile-img {
+        width: 200px;
+        height: 200px;
+    }
+    .typing-name {
+        font-size: 4.2rem;
+    }
+
+    /* About */
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    .about-text {
+        text-align: center;
+    }
+
+    /* Skills */
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+
+    /* Kinh Nghiệm Làm Việc */
+    .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
+    }
+
+    /* Công Cụ */
+    .tools-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Kết Nối */
+    .social-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Liên Hệ */
+    .contact-minimal-card {
+        gap: 50px;
+    }
+}
+
+/* Mobile (max-width: 768px) */
+@media (max-width: 768px) {
+    .container {
+        padding: 80px 20px;
+    }
+
+    h2 {
+        font-size: 2.8rem;
+        margin-bottom: 40px;
+    }
+
+    /* Hero */
+    .profile-img {
+        width: 180px;
+        height: 180px;
+        border-width: 5px;
+    }
+    .typing-name {
+        font-size: 3.5rem;
+        height: 70px;
+    }
+    .subtitle {
+        font-size: 1.4rem;
+        margin: 25px 0;
+    }
+    .cta-btn {
+        padding: 16px 40px;
+        font-size: 1.2rem;
+    }
+
+    /* About */
+    /* .about-image img {
+        border-radius: 20px;
+    } */
+
+    /* Skills */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    .skill-card {
+        padding: 35px 25px;
+    }
+
+    /* Timeline */
+    #progressLine,
+    .timeline-item::after {
+        display: none !important;
+    }
+    .timeline-item {
+        width: 100% !important;
+        left: 0 !important;
+        text-align: center !important;
+        padding: 20px;
+        margin-bottom: 60px;
+    }
+    .timeline-content {
+        margin: 0 auto;
+        max-width: 90%;
+        padding: 25px;
+    }
+
+    /* Kinh Nghiệm Làm Việc */
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    .experience-card img {
+        height: 200px;
+    }
+
+    /* Công Cụ */
+    .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    /* Kết Nối */
+    .social-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .brand-card {
+        height: 380px;
+    }
+
+    /* Liên Hệ */
     .contact-minimal-card {
         gap: 40px;
     }
@@ -387,48 +889,65 @@ footer { text-align: center; padding: 50px; opacity: 0.7; }
     .minimal-icon i {
         font-size: 3rem;
     }
-}
+    .minimal-value {
+        font-size: 1.5rem;
+    }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .contact-info-item {
+    /* Nút hành động  */
+    .contact-actions {
         flex-direction: column;
-        text-align: center;
+        align-items: center;
+        gap: 20px;
     }
-    .info-icon {
-        margin-right: 0;
-        margin-bottom: 15px;
+    .cta-btn.large,
+    .cta-btn.secondary {
+        width: 85%;
+        max-width: 320px;
+        padding: 18px 30px;
+        font-size: 1.3rem;
     }
-}
-/* Kinh Nghiệm Làm Việc - Card với hình ảnh trên, mô tả dưới */
-.experience-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 2fr));
-    gap: 40px;
-    margin-top: 60px;
-}
-.experience-card {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(12px);
-    border-radius: 20px;
-    overflow: hidden;
-    transition: transform 0.6s;
-}
-.experience-card:hover {
-    transform: translateY(-15px);
-    box-shadow: 0 20px 50px rgba(255, 0, 102, 0.6);
-}
-.experience-card img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-}
-.experience-card h3 {
-    padding: 20px 20px 10px;
-    font-size: 1.6rem;
-}
-.experience-card p {
-    padding: 0 20px 30px;
-    opacity: 0.9;
 }
 
+/* Mobile nhỏ (max-width: 480px) */
+@media (max-width: 480px) {
+    .container {
+        padding: 70px 15px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        border-width: 4px;
+    }
+
+    .typing-name {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.3rem;
+    }
+
+    .tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-card {
+        height: 360px;
+    }
+    
+    .brand-card a{
+        margin-bottom: -10px;
+    }
+
+    .cta-btn.large,
+    .cta-btn.secondary {
+        width: 100%;
+        font-size: 1.2rem;
+        padding: 16px 25px;
+    }
+}
